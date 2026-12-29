@@ -526,3 +526,10 @@ input:focus, select:focus { border-color: var(--gold); background: rgba(255,255,
   .pl-in { padding-bottom: 0; }
   .pl-close { margin-bottom: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -16px 24px rgba(10, 6, 24, .85); }
 }
+.btn-wa:hover { background: #2be571; box-shadow: 0 16px 44px -10px #25d366; }
+@media (max-width: 600px) {
+  .hero-btns { gap: 10px; }
+  .hero-btns .btn { flex: 1 1 100%; padding: 14px 16px; font-size: 15px; }
+  .hero-btns .btn-ghost { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.22); }
+  .hero-btns .btn-fire { flex-basis: 100%; }
+}
