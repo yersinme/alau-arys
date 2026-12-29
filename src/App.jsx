@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Fireworks from './Fireworks.jsx'
 import Admin from './Admin.jsx'
+import { QrModal, PriceListModal } from './Modals.jsx'
 import { api, cache } from './api.js'
 import { DEFAULT_PRODUCTS, DEFAULT_SETTINGS, I18N, plural, fmt, getPhones, telHref, waHref } from './data.js'
 
@@ -19,6 +20,8 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false)
   const [adminOpen, setAdminOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [qrOpen, setQrOpen] = useState(false)
+  const [listOpen, setListOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => { cache.set('lang', lang); document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru' }, [lang])
@@ -86,6 +89,8 @@ export default function App() {
             {Object.entries(t.nav).map(([k, v]) => <button key={k} onClick={() => go(k)}>{v}</button>)}
           </nav>
           <div className="header-actions">
+            <button className="hdr-btn" onClick={() => setQrOpen(true)} aria-label="QR" title="QR"><QrIcon /><span>QR</span></button>
+            <button className="hdr-btn" onClick={() => setListOpen(true)} aria-label="List" title="List"><ListIcon /><span>List</span></button>
             <div className="lang">
               <button className={lang === 'ru' ? 'on' : ''} onClick={() => setLang('ru')}>RU</button>
               <button className={lang === 'kz' ? 'on' : ''} onClick={() => setLang('kz')}>ҚАЗ</button>
@@ -206,6 +211,9 @@ export default function App() {
       )}
 
       <Cart {...{ t, lang, open: cartOpen, onClose: () => setCartOpen(false), items: cartItems, total: cartTotal, setQty, clear: () => setCart({}), name, unitText, wa, ordersOk: remote.orders === 'ok' }} />
+
+      {qrOpen && <QrModal t={t} settings={settings} onClose={() => setQrOpen(false)} />}
+      {listOpen && <PriceListModal {...{ t, products, name, unitText, add, onClose: () => setListOpen(false) }} />}
 
       {adminOpen && (
         <Admin
@@ -357,6 +365,12 @@ function Cart({ t, lang, open, onClose, items, total, setQty, clear, name, unitT
   )
 }
 
+const QrIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3" /></svg>
+)
+const ListIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M8 6h13M8 12h13M8 18h13" /><circle cx="3.5" cy="6" r="1" /><circle cx="3.5" cy="12" r="1" /><circle cx="3.5" cy="18" r="1" /></svg>
+)
 const CartIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 6h15l-1.5 9h-12z" /><path d="M6 6 5 3H2" /><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /></svg>
 )

@@ -271,6 +271,7 @@ function SettingsTab({ settings, setSettings, remote, reload }) {
         </div>
         {F({ k: 'whatsapp', label: 'WhatsApp для заказов из корзины (только цифры, напр. 77001234567)' })}
         {F({ k: 'instagram', label: 'Instagram (логин без @)' })}
+        {F({ k: 'siteUrl', label: 'Адрес сайта для QR-кода (напр. https://alau-arys.vercel.app)' })}
         {F({ k: 'addressRu', label: 'Адрес (RU)' })}
         {F({ k: 'addressKz', label: 'Мекенжай (ҚАЗ)' })}
         {F({ k: 'hoursRu', label: 'Режим работы (RU)' })}
