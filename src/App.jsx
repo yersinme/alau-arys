@@ -3,7 +3,7 @@ import Fireworks from './Fireworks.jsx'
 import Admin from './Admin.jsx'
 import { QrModal, PriceListModal } from './Modals.jsx'
 import { api, cache } from './api.js'
-import { DEFAULT_PRODUCTS, DEFAULT_SETTINGS, I18N, plural, fmt, getPhones, telHref, waHref } from './data.js'
+import { DEFAULT_PRODUCTS, DEFAULT_SETTINGS, I18N, plural, fmt, getPhones, telHref, waHref, tgHref } from './data.js'
 
 // Старые настройки с одним полем phone превращаем в список phones
 const normSettings = (s = {}) => ({ ...DEFAULT_SETTINGS, ...s, phones: Array.isArray(s.phones) ? s.phones : s.phone ? [{ number: s.phone, name: '', wa: true }] : DEFAULT_SETTINGS.phones })
@@ -86,6 +86,7 @@ export default function App() {
   const go = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) }
   const phones = getPhones(settings)
   const tel = telHref(phones[0]?.number)
+  const tgPhone = phones.find((p) => p.tg)
   const wa = 'https://wa.me/' + (settings.whatsapp || '').replace(/\D/g, '')
 
   return (
@@ -185,7 +186,10 @@ export default function App() {
                 {phones.map((p, i) => (
                   <div className="phone-line" key={i}>
                     <a href={telHref(p.number)}><b>{p.number}</b>{p.name && <small>{p.name}</small>}</a>
-                    {p.wa && <a className="wa-mini" href={waHref(p.number)} target="_blank" rel="noreferrer" title="WhatsApp">💬</a>}
+                    <span className="msg-minis">
+                      {p.wa && <a className="wa-mini" href={waHref(p.number)} target="_blank" rel="noreferrer" title="WhatsApp" aria-label="WhatsApp"><WaIcon /></a>}
+                      {p.tg && <a className="tg-mini" href={tgHref(p.number)} target="_blank" rel="noreferrer" title="Telegram" aria-label="Telegram"><TgIcon /></a>}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -198,7 +202,10 @@ export default function App() {
               <div className="contact-cta-in">
                 <h3>АЛАУ АРЫС</h3>
                 <p>{t.footerText}</p>
-                <a className="btn btn-wa" href={wa} target="_blank" rel="noreferrer">💬 {t.writeWa}</a>
+                <div className="cta-btns">
+                  <a className="btn btn-wa" href={wa} target="_blank" rel="noreferrer"><WaIcon /> {t.writeWa}</a>
+                  {tgPhone && <a className="btn btn-tg" href={tgHref(tgPhone.number)} target="_blank" rel="noreferrer"><TgIcon /> {t.writeTg}</a>}
+                </div>
               </div>
             </div>
           </div>
@@ -377,6 +384,9 @@ function Cart({ t, lang, open, onClose, items, total, setQty, clear, name, unitT
   )
 }
 
+const TgIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>
+)
 const WaIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3z"/></svg>
 )

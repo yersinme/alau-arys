@@ -46,16 +46,16 @@ export const DEFAULT_PRODUCTS = [
 ]
 
 export const DEFAULT_SETTINGS = {
-  phones: [{ number: '+7 700 000 00 00', name: '', wa: true }],
-  whatsapp: '77000000000',
-  instagram: 'alau_arys',
+  phones: [{ number: '+7 707 485 2667', name: '', wa: true, tg: true }],
+  whatsapp: '77074852667',
+  instagram: '',
   siteUrl: '',
-  addressRu: 'г. Арыс, Туркестанская область',
-  addressKz: 'Арыс қ., Түркістан облысы',
+  addressRu: 'г. Алматы',
+  addressKz: 'Алматы қ.',
   hoursRu: 'Ежедневно 09:00 – 23:00',
   hoursKz: 'Күн сайын 09:00 – 23:00',
-  promoRu: '🎁 При заказе от 30 000 ₸ — ракета в подарок!',
-  promoKz: '🎁 30 000 ₸-ден асатын тапсырысқа — зымыран сыйлыққа!',
+  promoRu: '🎁 Подарки к заказу — петарды и бенгальские свечи!',
+  promoKz: '🎁 Тапсырысқа сыйлық — петардалар мен бенгал оттары!',
 }
 
 const ru = {
@@ -85,7 +85,7 @@ const ru = {
     ['🎆', 'Яркие эффекты', 'Отбираем только салюты с насыщенными цветами и красивой высотой.'],
     ['🛡️', 'Безопасно', 'Сертифицированная продукция и подробная консультация по запуску.'],
     ['💸', 'Честные цены', 'Без накруток — от ракеты за 1 500 ₸ до премиум-батарей.'],
-    ['🚚', 'Быстро', 'Соберём заказ за 15 минут, доставка по Арысу.'],
+    ['🚚', 'Быстро', 'Соберём заказ за 15 минут, доставка по Алматы.'],
   ],
   safetyTitle: 'Правила безопасного запуска',
   safety: [
@@ -99,7 +99,8 @@ const ru = {
   contactsTitle: 'Контакты',
   phone: 'Телефон', phones: 'Телефоны', address: 'Адрес', hours: 'Режим работы',
   writeWa: 'Написать в WhatsApp',
-  footerText: 'Фейерверки и салюты в Арысе',
+  writeTg: 'Написать в Telegram',
+  footerText: 'Фейерверки и салюты в Алматы',
   photos: 'Фото: Wikimedia Commons (CC BY-SA)',
   admin: 'Админ',
   units: { shot: ['выстрел', 'выстрела', 'выстрелов'], volley: ['залп', 'залпа', 'залпов'], pcs: ['шт', 'шт', 'шт'] },
@@ -139,7 +140,7 @@ const kz = {
     ['🎆', 'Жарқын әсерлер', 'Тек түсі қанық, биіктігі әдемі салюттарды іріктейміз.'],
     ['🛡️', 'Қауіпсіз', 'Сертификатталған өнім және атуға қатысты толық кеңес.'],
     ['💸', 'Әділ баға', 'Артық үстемесіз — 1 500 ₸ зымыраннан премиум батареяларға дейін.'],
-    ['🚚', 'Жылдам', 'Тапсырысты 15 минутта жинаймыз, Арыс бойынша жеткіземіз.'],
+    ['🚚', 'Жылдам', 'Тапсырысты 15 минутта жинаймыз, Алматы бойынша жеткіземіз.'],
   ],
   safetyTitle: 'Қауіпсіз ату ережелері',
   safety: [
@@ -153,7 +154,8 @@ const kz = {
   contactsTitle: 'Байланыс',
   phone: 'Телефон', phones: 'Телефондар', address: 'Мекенжай', hours: 'Жұмыс уақыты',
   writeWa: 'WhatsApp-қа жазу',
-  footerText: 'Арыстағы отшашулар мен салюттар',
+  writeTg: 'Telegram-ға жазу',
+  footerText: 'Алматыдағы отшашулар мен салюттар',
   photos: 'Фото: Wikimedia Commons (CC BY-SA)',
   admin: 'Әкімші',
   units: { shot: ['атылым', 'атылым', 'атылым'], volley: ['залп', 'залп', 'залп'], pcs: ['дана', 'дана', 'дана'] },
@@ -183,6 +185,12 @@ export function getPhones(s) {
   return s?.phone ? [{ number: s.phone, name: '', wa: true }] : []
 }
 export const telHref = (n) => 'tel:' + String(n || '').replace(/[^\d+]/g, '')
+// Telegram: логин (@name или name) или номер телефона
+export const tgHref = (v) => {
+  const s = String(v || '').trim()
+  if (/^[@a-zA-Z]/.test(s)) return 'https://t.me/' + s.replace(/^@/, '')
+  return 'https://t.me/+' + s.replace(/\D/g, '').replace(/^8(?=\d{10}$)/, '7')
+}
 export const waHref = (n) => 'https://wa.me/' + String(n || '').replace(/\D/g, '').replace(/^8(?=\d{10}$)/, '7')
 
 export const fmt =(n) => Number(n || 0).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸'

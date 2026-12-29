@@ -259,7 +259,10 @@ function SettingsTab({ settings, setSettings, remote, reload }) {
               <span className="phone-n">{i + 1}</span>
               <input value={p.number} placeholder="+7 700 123 45 67" inputMode="tel" onChange={(e) => setPhone(i, 'number', e.target.value)} />
               <input value={p.name || ''} placeholder="Подпись (напр. Ельдос, магазин)" onChange={(e) => setPhone(i, 'name', e.target.value)} />
-              <label className="switch"><input type="checkbox" checked={!!p.wa} onChange={(e) => setPhone(i, 'wa', e.target.checked)} /><span />WhatsApp</label>
+              <div className="phone-flags">
+                <label className="switch"><input type="checkbox" checked={!!p.wa} onChange={(e) => setPhone(i, 'wa', e.target.checked)} /><span />WhatsApp</label>
+                <label className="switch"><input type="checkbox" checked={!!p.tg} onChange={(e) => setPhone(i, 'tg', e.target.checked)} /><span />Telegram</label>
+              </div>
               <div className="p-actions">
                 <button type="button" onClick={() => movePhone(i, -1)} title="Выше">↑</button>
                 <button type="button" onClick={() => movePhone(i, 1)} title="Ниже">↓</button>

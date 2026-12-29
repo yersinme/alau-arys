@@ -540,3 +540,18 @@ input:focus, select:focus { border-color: var(--gold); background: rgba(255,255,
 .pl-modal .fw-canvas { pointer-events: none; }
 .pl-in, .pl-in > *, .pl-head, .pl-foot { pointer-events: auto !important; }
 .pl-in { min-height: 0; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
+
+/* ---------- Telegram ---------- */
+.msg-minis { display: flex; gap: 6px; flex: none; }
+.wa-mini, .tg-mini { color: #fff; }
+.wa-mini svg, .tg-mini svg { width: 17px; height: 17px; }
+.tg-mini { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(42, 171, 238, .15); border: 1px solid rgba(42, 171, 238, .45); transition: .2s; }
+.tg-mini:hover { background: #2aabee; }
+.btn-tg { background: #2aabee; color: #fff; box-shadow: 0 10px 40px -10px #2aabee; }
+.btn-tg:hover { background: #3cb8f5; transform: translateY(-2px); }
+.cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.contact-cta-in .btn { pointer-events: auto; }
+.phone-flags { display: flex; flex-direction: column; gap: 6px; }
+.phone-row { grid-template-columns: 28px 1fr 1fr auto auto; }
+@media (max-width: 700px) { .phone-row > .phone-flags { grid-column: 2; flex-direction: row; gap: 16px; } }
+.wa-mini, .tg-mini { line-height: 0; } .wa-mini svg, .tg-mini svg { display: block; }
