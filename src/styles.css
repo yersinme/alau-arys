@@ -533,3 +533,10 @@ input:focus, select:focus { border-color: var(--gold); background: rgba(255,255,
   .hero-btns .btn-ghost { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.22); }
   .hero-btns .btn-fire { flex-basis: 100%; }
 }
+
+/* ---------- Прокрутка прайс-листа пальцем ---------- */
+/* Салют в окне — только фон; все касания получает прокручиваемый список */
+.pl-modal { flex-direction: column; }
+.pl-modal .fw-canvas { pointer-events: none; }
+.pl-in, .pl-in > *, .pl-head, .pl-foot { pointer-events: auto !important; }
+.pl-in { min-height: 0; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }

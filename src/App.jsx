@@ -52,12 +52,23 @@ export default function App() {
   }
   useEffect(() => { load() }, [])
 
-  // Плавное появление блоков
+  // Плавное появление блоков. MutationObserver подхватывает и элементы,
+  // которые появились позже (например, карточки после смены фильтра).
   useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.12 })
-    document.querySelectorAll('.reveal:not(.in)').forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  })
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
+    }), { threshold: 0.12 })
+    const scan = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => io.observe(el))
+    scan()
+    let queued = false
+    const mo = new MutationObserver(() => {
+      if (queued) return
+      queued = true
+      requestAnimationFrame(() => { queued = false; scan() })
+    })
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] })
+    return () => { io.disconnect(); mo.disconnect() }
+  }, [])
 
   const name = (p) => (lang === 'kz' ? p.nameKz || p.nameRu : p.nameRu)
   const desc = (p) => (lang === 'kz' ? p.descKz || p.descRu : p.descRu)
