@@ -506,3 +506,23 @@ input:focus, select:focus { border-color: var(--gold); background: rgba(255,255,
 @media (max-width: 980px) { .safety ol { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 860px) { .safety ol { grid-template-columns: 1fr; } }
 .pl-in, .admin-body, .drawer-list, .picker { scrollbar-width: thin; scrollbar-color: rgba(255,201,77,.4) transparent; }
+
+/* ---------- Модалки на телефоне: окно всегда в видимой области ---------- */
+.modal-wrap { height: 100%; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+.pl-modal { max-height: calc(100dvh - 40px); }
+.admin { max-height: calc(100dvh - 32px); }
+.picker { max-height: 90dvh; }
+.pl-x, .qr-x { width: 44px; height: 44px; font-size: 18px; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.15); }
+.pl-close { display: flex; margin: 18px auto 0; }
+.qr-close { display: block; margin: 14px auto 0; }
+@media (max-width: 600px) {
+  .modal-wrap { padding: 12px; }
+  .pl-modal { max-height: calc(100dvh - 24px); border-radius: 24px; }
+  .pl-x { position: fixed; top: 20px; right: 20px; }
+  .pl-close { position: sticky; bottom: 0; width: 100%; background: rgba(20, 14, 38, .92); backdrop-filter: blur(10px); border-color: rgba(255,201,77,.3); }
+  .admin { max-height: 100dvh; }
+}
+@media (max-width: 600px) {
+  .pl-in { padding-bottom: 0; }
+  .pl-close { margin-bottom: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -16px 24px rgba(10, 6, 24, .85); }
+}

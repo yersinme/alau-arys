@@ -1,15 +1,26 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import QRCode from 'qrcode'
 import Fireworks from './Fireworks.jsx'
 import { fmt } from './data.js'
 
+// Закрытие окна: Esc, кнопка «Назад» на телефоне, крестик, кнопка «Закрыть»
 function useModal(onClose) {
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose()
+    const onKey = (e) => e.key === 'Escape' && closeRef.current()
+    const onPop = () => closeRef.current()
     window.addEventListener('keydown', onKey)
+    history.pushState({ alauModal: true }, '')
+    window.addEventListener('popstate', onPop)
     document.body.style.overflow = 'hidden'
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
-  }, [onClose])
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('popstate', onPop)
+      document.body.style.overflow = ''
+      if (history.state && history.state.alauModal) history.back()
+    }
+  }, [])
 }
 
 // Адрес для QR: из настроек админки, иначе текущий адрес сайта
@@ -49,6 +60,7 @@ export function QrModal({ t, settings, onClose }) {
           <button className="btn btn-ghost sm" onClick={copy}>{copied ? '✓ ' + t.qrCopied : '🔗 ' + t.qrCopy}</button>
           <a className="btn btn-ghost sm" href={url} target="_blank" rel="noreferrer">↗ {t.qrOpen}</a>
         </div>
+        <button className="link qr-close" onClick={onClose}>✕ {t.close}</button>
       </div>
     </div>
   )
@@ -88,6 +100,7 @@ export function PriceListModal({ t, products, name, unitText, add, onClose }) {
             ))}
           </ol>
           <div className="pl-foot">{t.listFoot}</div>
+          <button className="btn btn-ghost pl-close" onClick={onClose}>✕ {t.close}</button>
         </div>
       </div>
     </div>
